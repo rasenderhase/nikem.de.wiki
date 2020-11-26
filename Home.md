@@ -39,3 +39,24 @@ $ dokku domains:remove nikem.cloud-1.nikem.eu
 |.nikem.de   |AAAA     |2a01:4f8:c0c:9b32::1|
 |www.nikem.de|A        |116.203.65.244      |
 |www.nikem.de|AAAA     |2a01:4f8:c0c:9b32::1|
+
+### Set up redirect from www
+
+install the plugin (if not already done):
+```
+$ dokku plugin:install https://github.com/dokku/dokku-redirect.git
+```
+establish the redirect:
+```
+dokku redirect:set nikem www.nikem.de nikem.de
+```
+
+### Set up HTTPS
+Add certificate:
+Use the Dokku [letsencrypt plugin](https://github.com/dokku/dokku-letsencrypt).
+
+```
+dokku config:set --no-restart nikem DOKKU_LETSENCRYPT_EMAIL=andreas.knees@nikem.de
+dokku letsencrypt nikem
+
+```
