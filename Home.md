@@ -60,3 +60,14 @@ dokku config:set --no-restart nikem DOKKU_LETSENCRYPT_EMAIL=andreas.knees@nikem.
 dokku letsencrypt nikem
 
 ```
+
+### Renew HTTPS certificate :zap:
+(See https://github.com/dokku/dokku-redirect/issues/30)
+
+```
+dokku redirect:unset nikem www.nikem.de
+dokku letsencrypt:auto-renew nikem
+dokku redirect:set nikem www.nikem.de nikem.de
+```
+
+
