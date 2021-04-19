@@ -61,9 +61,11 @@ dokku letsencrypt nikem
 
 ```
 
-### Renew HTTPS certificate :zap:
-(See https://github.com/dokku/dokku-redirect/issues/30)
+### Renew HTTPS certificate 
+See solution in [dokku-redirect #30](/dokku/dokku-redirect/issues/30)
+This should work automatically.
 
+if not:
 ```
 dokku redirect:unset nikem www.nikem.de
 dokku letsencrypt:auto-renew nikem
