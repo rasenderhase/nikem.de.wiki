@@ -16,6 +16,11 @@ The firewall has been set up in the [Hetzner cloud console](https://console.hetz
 ## install certbot
 
 ```
+sudo apt install snapd
+sudo snap install core; sudo snap refresh core
+```
+
+```
 sudo snap install --classic certbot
 ```
 
