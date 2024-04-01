@@ -76,3 +76,17 @@ enable server block:
 sudo ln -s /etc/nginx/sites-available/nikem.de /etc/nginx/sites-enabled/
 ```
 
+enable server names hash bucket size:
+```
+sudo vi /etc/nginx/nginx.conf
+```
+... and uncomment line `server_names_hash_bucket_size`.
+
+check nginx configuration:
+```
+sudo nginx -t
+```
+restart nginx:
+```
+sudo systemctl restart nginx
+```
