@@ -90,3 +90,51 @@ restart nginx:
 ```
 sudo systemctl restart nginx
 ```
+
+## enable certbot
+
+```
+sudo certbot --nginx -d nikem.de -d www.nikem.de
+```
+output:
+```
+Saving debug log to /var/log/letsencrypt/letsencrypt.log
+Enter email address (used for urgent renewal and security notices)
+ (Enter 'c' to cancel): andreas.knees@nikem.de
+
+- - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
+Please read the Terms of Service at
+https://letsencrypt.org/documents/LE-SA-v1.3-September-21-2022.pdf. You must
+agree in order to register with the ACME server. Do you agree?
+- - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
+(Y)es/(N)o: Y
+
+- - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
+Would you be willing, once your first certificate is successfully issued, to
+share your email address with the Electronic Frontier Foundation, a founding
+partner of the Let's Encrypt project and the non-profit organization that
+develops Certbot? We'd like to send you email about our work encrypting the web,
+EFF news, campaigns, and ways to support digital freedom.
+- - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
+(Y)es/(N)o: N
+Account registered.
+Requesting a certificate for nikem.de and www.nikem.de
+
+Successfully received certificate.
+Certificate is saved at: /etc/letsencrypt/live/nikem.de/fullchain.pem
+Key is saved at:         /etc/letsencrypt/live/nikem.de/privkey.pem
+This certificate expires on 2024-06-30.
+These files will be updated when the certificate renews.
+Certbot has set up a scheduled task to automatically renew this certificate in the background.
+
+Deploying certificate
+Successfully deployed certificate for nikem.de to /etc/nginx/sites-enabled/nikem.de
+Successfully deployed certificate for www.nikem.de to /etc/nginx/sites-enabled/nikem.de
+Congratulations! You have successfully enabled HTTPS on https://nikem.de and https://www.nikem.de
+
+- - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
+If you like Certbot, please consider supporting our work by:
+ * Donating to ISRG / Let's Encrypt:   https://letsencrypt.org/donate
+ * Donating to EFF:                    https://eff.org/donate-le
+- - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
+```
