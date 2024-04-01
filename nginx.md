@@ -32,6 +32,8 @@ check running:
 systemctl status nginx
 ```
 
+## add server block
+
 add `nikem.de` web folder:
 ```
 sudo mkdir -p /var/www/nikem.de/html
@@ -48,7 +50,7 @@ create server block:
 ```
 sudo vi /etc/nginx/sites-available/nikem.de
 ```
-add server block:
+... and add server block contents:
 ```
 server {
         listen 80;
@@ -64,3 +66,8 @@ server {
         }
 }
 ```
+enable server block:
+```
+sudo ln -s /etc/nginx/sites-available/nikem.de /etc/nginx/sites-enabled/
+```
+
