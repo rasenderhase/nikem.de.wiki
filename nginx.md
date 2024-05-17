@@ -143,3 +143,11 @@ list the certbot timer:
 ```
 systemctl list-timers
 ```
+
+# Ubuntu
+
+## Software Update
+
+```
+$ sudo apt-get update;sudo apt-get dist-upgrade;sudo apt-get upgrade -y;sudo apt autoremove;sudo reboot
+```
