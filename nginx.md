@@ -151,3 +151,53 @@ systemctl list-timers
 ```
 sudo apt-get update;sudo apt-get dist-upgrade;sudo apt-get upgrade -y;sudo apt autoremove;sudo reboot
 ```
+
+# Deployment with GitHub Action
+
+## add the deployer user
+
+add the user:
+```
+sudo adduser deploy_web
+```
+
+generate the key pair on your local machine:
+```
+ssh-keygen -t rsa -b 4096 -C "andreas.knees@nikem.de" -f ~/.ssh/deploy_web_key
+```
+
+Upload the public key so that it is added to the `authorized_keys` on the server:
+```
+ssh-copy-id -i ~/.ssh/deploy_web_key.pub deploy_web@www.cloud-1.nikem.eu
+```
+
+Disable password authentication and other abilities for `deploy_web` user on the server:
+```
+sudo vi /etc/ssh/sshd_config
+```
+Add the lines:
+```
+Match User deploy_web
+    PasswordAuthentication no
+    ForceCommand internal-sftp
+    ChrootDirectory /var/www
+    AllowTcpForwarding no
+    X11Forwarding no
+```
+Save the file and restart ssh:
+```
+sudo systemctl restart ssh
+```
+
+Remove `deploy_web` from standard `users` group:
+```
+sudo gpasswd -d deploy_web users
+```
+
+Assign right to write the static web folder:
+```
+sudo chown -R deploy_web:deploy_web /var/www
+sudo chmod -R 755 /var/www
+```
+
+
