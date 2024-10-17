@@ -207,7 +207,7 @@ sudo chmod -R 755 /var/www
 
 ## On GitHub
 
-... add the content of the private key to a repository secret (Settings > Secrets and variables > Actions, "New Repository Secret".
+... add the content of the private key to a repository secret (Settings > Secrets and variables > Actions, "New Repository Secret") named `DEPLOY_WEB_SSH_KEY`.
 
 ```
 -----BEGIN OPENSSH PRIVATE KEY-----
