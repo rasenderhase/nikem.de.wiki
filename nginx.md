@@ -210,4 +210,10 @@ sudo chmod -R 755 /var/www
 -----END OPENSSH PRIVATE KEY-----
 ```
 
+... add the known host:
+```
+ssh-keyscan www.cloud-1.nikem.eu
+```
+Copy the complete output into a GutHub repository secret named `KNOWN_HOSTS`.
+
 ... add the Action workflow in the repository in [.github/workflows/deploy.yml](https://github.com/rasenderhase/nikem.de/tree/main/.github/workflows/deploy.yml).
