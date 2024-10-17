@@ -161,6 +161,11 @@ add the user:
 sudo adduser deploy_web
 ```
 
+if needed later, change password of deploy_web:
+```
+sudo passwd deploy_web
+```
+
 generate the key pair on your local machine:
 ```
 ssh-keygen -t rsa -b 4096 -C "andreas.knees@nikem.de" -f ~/.ssh/deploy_web_key
