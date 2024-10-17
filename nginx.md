@@ -200,4 +200,14 @@ sudo chown -R deploy_web:deploy_web /var/www
 sudo chmod -R 755 /var/www
 ```
 
+## On GitHub
 
+... add the content of the private key to a repository secret (Settings > Secrets and variables > Actions, "New Repository Secret".
+
+```
+-----BEGIN OPENSSH PRIVATE KEY-----
+[content of key]
+-----END OPENSSH PRIVATE KEY-----
+```
+
+... add the Action workflow in the repository in [.github/workflows/deploy.yml](https://github.com/rasenderhase/nikem.de/tree/main/.github/workflows/deploy.yml).
